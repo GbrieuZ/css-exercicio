@@ -1,0 +1,101 @@
+/* Base */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  color: #1a1d3a;
+  background: #f6f7fb;
+}
+img { max-width: 100%; height: auto; display: block; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; margin: 0 0 1rem; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 1rem; }
+section { padding: 3rem 5vw; }
+
+/* Cabeçalho e menu (Flexbox) */
+header {
+  display: flex;
+  flex-wrap: wrap;            /* reorganiza em telas menores */
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 1rem 5vw;
+  background: #fff;
+  position: sticky;
+  top: 0;
+}
+.logo { font-weight: 700; font-size: 1.2rem; color: #5a3df0; text-decoration: none; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; list-style: none; margin: 0; padding: 0; }
+nav a { color: #1a1d3a; text-decoration: none; font-weight: 500; }
+nav a:hover { color: #5a3df0; }
+
+/* Botão */
+.botao {
+  display: inline-block;
+  padding: 0.7em 1.5em;
+  font: inherit;
+  font-weight: 600;
+  color: #1a1d3a;
+  background: #e6f55a;
+  border: 0.125rem solid #1a1d3a;
+  border-radius: 2em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Home (Flexbox) */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-height: 70vh;
+  justify-content: center;
+}
+.hero img { border-radius: 0.75rem; }
+
+/* Serviços e Depoimentos (Grid) */
+.grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+.grade article, blockquote {
+  margin: 0;
+  padding: 1.2rem;
+  background: #fff;
+  border-left: 0.3rem solid #5a3df0;
+  border-radius: 0.5rem;
+}
+.grade h3 { margin: 0 0 0.3rem; }
+.grade p { margin: 0; }
+cite { display: block; margin-top: 0.5rem; font-size: 0.9rem; font-style: normal; color: #5b5f7a; }
+#servicos { background: #e9e6fd; }
+
+/* Contato */
+address { font-style: normal; margin-bottom: 1.5rem; }
+form { display: flex; flex-direction: column; gap: 0.5rem; max-width: 35rem; }
+input, textarea {
+  padding: 0.7em;
+  font: inherit;
+  border: 1px solid #c9cce0;
+  border-radius: 0.5rem;
+}
+form .botao { align-self: flex-start; margin-top: 0.5rem; }
+
+footer { padding: 1.5rem 5vw; text-align: center; background: #1a1d3a; color: #fff; }
+footer p { margin: 0; }
+
+/* Media queries */
+@media (min-width: 48em) {            /* tablet */
+  .grade { grid-template-columns: repeat(2, 1fr); }
+  .hero { flex-direction: row; align-items: center; }
+  .hero > * { flex: 1; }
+}
+@media (min-width: 64em) {            /* desktop */
+  .grade { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 30em) {            /* celular: menu em coluna e centralizado */
+  header { flex-direction: column; }
+  nav ul { flex-direction: column; align-items: center; }
+}

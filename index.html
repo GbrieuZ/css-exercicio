@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agência Criativa Web</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header>
+    <a href="#home" class="logo">Agência Criativa Web</a>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#sobre">Sobre Nós</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <h1>Design digital que faz sua marca ser lembrada.</h1>
+        <p>Criamos sites bonitos, rápidos e que funcionam em qualquer tela.</p>
+        <a href="#contato" class="botao">Peça um orçamento</a>
+      </div>
+      <img src="https://picsum.photos/seed/acw/800/500"
+           srcset="https://picsum.photos/seed/acw/400/250 400w,
+                   https://picsum.photos/seed/acw/800/500 800w,
+                   https://picsum.photos/seed/acw/1200/750 1200w"
+           sizes="(min-width: 48em) 50vw, 100vw"
+           alt="Equipe da agência trabalhando em um projeto">
+    </section>
+
+    <section id="sobre">
+      <h2>Sobre Nós</h2>
+      <p>Somos uma agência de design digital com foco em clareza, parceria e acessibilidade. Cada projeto é feito junto com o cliente, do briefing à entrega.</p>
+    </section>
+
+    <section id="servicos">
+      <h2>Serviços</h2>
+      <div class="grade">
+        <article><h3>Design de sites</h3><p>Páginas responsivas e rápidas.</p></article>
+        <article><h3>Identidade visual</h3><p>Logo, cores e tipografia.</p></article>
+        <article><h3>Interfaces</h3><p>Protótipos para apps e sistemas.</p></article>
+        <article><h3>Social media</h3><p>Peças e calendário de posts.</p></article>
+        <article><h3>SEO</h3><p>Para sua marca ser encontrada.</p></article>
+        <article><h3>Manutenção</h3><p>Suporte depois do site no ar.</p></article>
+      </div>
+    </section>
+
+    <section id="depoimentos">
+      <h2>Depoimentos</h2>
+      <div class="grade">
+        <blockquote>“O site dobrou nossos pedidos de orçamento.” <cite>Mariana, Ateliê Fio &amp; Trama</cite></blockquote>
+        <blockquote>“Entrega no prazo e comunicação clara.” <cite>Rafael, Mendes Engenharia</cite></blockquote>
+        <blockquote>“A nova identidade ficou moderna e acolhedora.” <cite>Luísa, Clínica Vida Plena</cite></blockquote>
+      </div>
+    </section>
+
+    <section id="contato">
+      <h2>Contato</h2>
+      <address>
+        Rua das Ideias, 123, Belo Horizonte, MG<br>
+        Telefone: <a href="tel:+553130000000">(31) 3000-0000</a><br>
+        E-mail: <a href="mailto:contato@agenciacriativaweb.com.br">contato@agenciacriativaweb.com.br</a>
+      </address>
+
+      <form action="#" method="post">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+
+        <button type="submit" class="botao">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Agência Criativa Web. Projeto fictício.</p>
+  </footer>
+
+</body>
+</html>
