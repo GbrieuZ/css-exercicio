@@ -1,4 +1,4 @@
-/* Base */
+/* ===== Base ===== */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -9,14 +9,11 @@ body {
   background: #f6f7fb;
 }
 img { max-width: 100%; height: auto; display: block; }
-h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; margin: 0 0 1rem; }
-h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 1rem; }
-section { padding: 3rem 5vw; }
 
-/* Cabeçalho e menu (Flexbox) */
-header {
+/* ===== Cabeçalho ===== */
+.cabecalho {
   display: flex;
-  flex-wrap: wrap;            /* reorganiza em telas menores */
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem 1rem;
@@ -25,12 +22,39 @@ header {
   position: sticky;
   top: 0;
 }
-.logo { font-weight: 700; font-size: 1.2rem; color: #5a3df0; text-decoration: none; }
-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; list-style: none; margin: 0; padding: 0; }
-nav a { color: #1a1d3a; text-decoration: none; font-weight: 500; }
-nav a:hover { color: #5a3df0; }
+.cabecalho__logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #5a3df0;
+  text-decoration: none;
+}
 
-/* Botão */
+/* ===== Menu ===== */
+.menu__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu__link {
+  color: #1a1d3a;
+  text-decoration: none;
+  font-weight: 500;
+}
+.menu__link:hover { color: #5a3df0; }
+
+/* ===== Seção ===== */
+.secao { padding: 3rem 5vw; }
+.secao--alternativa { background: #e9e6fd; }
+.secao__titulo {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  margin: 0 0 1rem;
+}
+.secao__texto { margin: 0; }
+
+/* ===== Botão ===== */
 .botao {
   display: inline-block;
   padding: 0.7em 1.5em;
@@ -43,8 +67,12 @@ nav a:hover { color: #5a3df0; }
   text-decoration: none;
   cursor: pointer;
 }
+.botao--formulario {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
 
-/* Home (Flexbox) */
+/* ===== Home ===== */
 .hero {
   display: flex;
   flex-direction: column;
@@ -52,50 +80,76 @@ nav a:hover { color: #5a3df0; }
   min-height: 70vh;
   justify-content: center;
 }
-.hero img { border-radius: 0.75rem; }
+.hero__titulo {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+.hero__texto { margin: 0 0 1rem; }
+.hero__imagem { border-radius: 0.75rem; }
 
-/* Serviços e Depoimentos (Grid) */
+/* ===== Grade ===== */
 .grade {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
 }
-.grade article, blockquote {
+
+/* ===== Cartão (serviços e depoimentos) ===== */
+.cartao {
   margin: 0;
   padding: 1.2rem;
   background: #fff;
   border-left: 0.3rem solid #5a3df0;
   border-radius: 0.5rem;
 }
-.grade h3 { margin: 0 0 0.3rem; }
-.grade p { margin: 0; }
-cite { display: block; margin-top: 0.5rem; font-size: 0.9rem; font-style: normal; color: #5b5f7a; }
-#servicos { background: #e9e6fd; }
+.cartao__titulo { margin: 0 0 0.3rem; }
+.cartao__texto { margin: 0; }
+.cartao__autor {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-style: normal;
+  color: #5b5f7a;
+}
 
-/* Contato */
-address { font-style: normal; margin-bottom: 1.5rem; }
-form { display: flex; flex-direction: column; gap: 0.5rem; max-width: 35rem; }
-input, textarea {
+/* ===== Contato ===== */
+.contato__endereco {
+  font-style: normal;
+  margin-bottom: 1.5rem;
+}
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 35rem;
+}
+.formulario__campo {
   padding: 0.7em;
   font: inherit;
   border: 1px solid #c9cce0;
   border-radius: 0.5rem;
 }
-form .botao { align-self: flex-start; margin-top: 0.5rem; }
 
-footer { padding: 1.5rem 5vw; text-align: center; background: #1a1d3a; color: #fff; }
-footer p { margin: 0; }
+/* ===== Rodapé ===== */
+.rodape {
+  padding: 1.5rem 5vw;
+  text-align: center;
+  background: #1a1d3a;
+  color: #fff;
+}
+.rodape__texto { margin: 0; }
 
-/* Media queries */
+/* ===== Media queries ===== */
 @media (min-width: 48em) {            /* tablet */
   .grade { grid-template-columns: repeat(2, 1fr); }
   .hero { flex-direction: row; align-items: center; }
-  .hero > * { flex: 1; }
+  .hero__conteudo, .hero__imagem { flex: 1; }
 }
 @media (min-width: 64em) {            /* desktop */
   .grade { grid-template-columns: repeat(3, 1fr); }
 }
-@media (max-width: 30em) {            /* celular: menu em coluna e centralizado */
-  header { flex-direction: column; }
-  nav ul { flex-direction: column; align-items: center; }
+@media (max-width: 30em) {            /* celular */
+  .cabecalho { flex-direction: column; }
+  .menu__lista { flex-direction: column; align-items: center; }
 }
